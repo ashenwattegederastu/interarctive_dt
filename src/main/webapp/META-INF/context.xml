@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <!-- 
+        Tomcat DataSource Configuration for MySQL
+        Update the username, password, and url to match your MySQL setup
+    -->
+    <Resource 
+        name="jdbc/DecisionTreeDB"
+        auth="Container"
+        type="javax.sql.DataSource"
+        factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+        
+        driverClassName="com.mysql.cj.jdbc.Driver"
+        url="jdbc:mysql://localhost:3306/decision_tree_db?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC"
+        username="root"
+        password="admin"
+        
+        initialSize="5"
+        minIdle="5"
+        maxActive="20"
+        maxIdle="10"
+        maxWait="10000"
+        
+        testOnBorrow="true"
+        validationQuery="SELECT 1"
+        validationInterval="30000"
+        
+        removeAbandoned="true"
+        removeAbandonedTimeout="60"
+        logAbandoned="true"
+    />
+</Context>

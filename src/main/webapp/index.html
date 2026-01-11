@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Decision Tree System - Admin Dashboard">
+    <title>Decision Tree Admin | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>🌳 Decision Tree Builder</h1>
+            <div class="header-controls">
+                <a href="runner.html" class="btn btn-secondary">
+                    <span>▶</span> Run Tree
+                </a>
+            </div>
+        </header>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <select id="treeSelect">
+                <option value="">Select a Decision Tree...</option>
+            </select>
+            <button id="btnNewTree" class="btn btn-primary">
+                <span>+</span> Create New Tree
+            </button>
+            <button id="btnRefresh" class="btn btn-secondary">
+                <span>↻</span> Refresh
+            </button>
+            <button id="btnDeleteTree" class="btn btn-danger hidden">
+                <span>🗑</span> Delete Tree
+            </button>
+        </div>
+
+        <!-- Tree Visualization Container -->
+        <div class="tree-container">
+            <div id="treeWrapper" class="tree-wrapper">
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-state-icon">🌲</div>
+                    <h3>No Tree Selected</h3>
+                    <p class="text-muted">Select an existing tree or create a new one to get started.</p>
+                </div>
+                
+                <!-- Loading State -->
+                <div id="loadingState" class="loading hidden">
+                    <div class="spinner"></div>
+                </div>
+                
+                <!-- Tree Content (populated by JS) -->
+                <div id="treeContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Node Edit/Add Dialog -->
+    <dialog id="nodeDialog">
+        <div class="modal-header">
+            <h2 id="dialogTitle">Edit Node</h2>
+            <button class="modal-close" id="dialogClose">×</button>
+        </div>
+        <form id="nodeForm">
+            <div class="modal-body">
+                <input type="hidden" id="nodeId" name="nodeId">
+                <input type="hidden" id="nodeTreeId" name="treeId">
+                <input type="hidden" id="nodeParentId" name="parentId">
+                <input type="hidden" id="dialogMode" name="mode" value="edit">
+                
+                <div class="form-group" id="optionLabelGroup">
+                    <label for="optionLabel">Option Label (Button Text)</label>
+                    <input type="text" id="optionLabel" name="optionLabel" 
+                           placeholder="e.g., Yes, Hardware Issue, Under $100">
+                    <small class="text-muted">The text shown on the button that leads to this node</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nodeText">Node Content</label>
+                    <textarea id="nodeText" name="nodeText" required
+                              placeholder="Enter the question or result text..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Node Type</label>
+                    <div class="radio-group">
+                        <label class="radio-label question-type">
+                            <input type="radio" name="nodeType" value="QUESTION" checked>
+                            <span>Question</span>
+                        </label>
+                        <label class="radio-label result-type">
+                            <input type="radio" name="nodeType" value="RESULT">
+                            <span>Result (End Point)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="btnCancelDialog">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="btnSaveNode">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- New Tree Dialog -->
+    <dialog id="newTreeDialog">
+        <div class="modal-header">
+            <h2>Create New Decision Tree</h2>
+            <button class="modal-close" id="newTreeDialogClose">×</button>
+        </div>
+        <form id="newTreeForm">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="rootNodeText">Root Question</label>
+                    <textarea id="rootNodeText" name="rootNodeText" required
+                              placeholder="Enter the first question of your decision tree..."></textarea>
+                    <small class="text-muted">This will be the starting point of your tree</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="btnCancelNewTree">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create Tree</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Confirm Delete Dialog -->
+    <dialog id="confirmDialog">
+        <div class="modal-header">
+            <h2>Confirm Delete</h2>
+            <button class="modal-close" id="confirmDialogClose">×</button>
+        </div>
+        <div class="modal-body">
+            <p id="confirmMessage">Are you sure you want to delete this item?</p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="btnConfirmCancel">Cancel</button>
+            <button type="button" class="btn btn-danger" id="btnConfirmDelete">Delete</button>
+        </div>
+    </dialog>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Admin JavaScript -->
+    <script src="js/admin.js"></script>
+</body>
+</html>
